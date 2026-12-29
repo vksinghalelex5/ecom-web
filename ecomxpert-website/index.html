@@ -18,6 +18,7 @@ const SITE = {
   phone: '+91 78981 92683',
   email: 'ecomxpert1010@gmail.com',
   address: '203 Tilak Nagar, Indore, Madhya Pradesh',
+  contactPerson: '',                  // who answers privacy questions and complaints: write the name and it shows on the Policies page
   social: {
     Instagram: 'https://www.instagram.com/ecomxpert0',
     Facebook: 'https://www.facebook.com/share/1J4tSgcDPH/'
@@ -131,7 +132,7 @@ button { font: inherit; color: inherit }
 .top { position: sticky; top: 0; z-index: 50; background: #fff }
 .top__row { display: flex; align-items: center; min-height: var(--head) }
 .top__logo { flex: none } .top__logo svg { width: 184px; height: auto }
-.top__nav { flex: 1; display: flex; align-items: center; gap: 36px; font-weight: 560 }
+.top__nav { flex: 1; display: flex; align-items: center; gap: clamp(20px, 2.6vw, 36px); font-weight: 560 }
 .top__nav a:not(.btn) { position: relative; padding: 10px 0; text-decoration: none }
 .top__nav a:first-child { margin-left: auto } .top__nav .btn { margin-left: auto; min-height: 46px; padding: 10px 24px }
 .top__nav a:not(.btn)::after { content: ""; position: absolute; inset: auto 0 4px; height: 3px; background: var(--main); transform: skewX(-42deg) scaleX(0); transform-origin: 0 50%; transition: transform .3s }
@@ -226,7 +227,7 @@ button { font: inherit; color: inherit }
 
 /* About */
 .about { position: relative; background: #c4f0d7; padding: calc(clamp(72px, 9vw, 132px) + var(--tape)) 0 calc(var(--rise) + clamp(72px, 9vw, 132px)); margin-top: calc(var(--rise) * -1); clip-path: polygon(0 var(--rise), 100% 0, 100% 100%, 0 100%); text-align: center }
-.drift { position: absolute; inset: calc(var(--rise) + var(--tape)) 0 var(--rise); z-index: -1; --a: var(--main); --b: var(--deep); --c: var(--pop) }
+.drift { overflow-x: clip; position: absolute; inset: calc(var(--rise) + var(--tape)) 0 var(--rise); z-index: -1; --a: var(--main); --b: var(--deep); --c: var(--pop) }
 .drift i { position: absolute; top: var(--y); width: calc(var(--s) * var(--z, 1)); transform: rotate(var(--r)) }
 .bob { animation: bob 4s ease-in-out infinite alternate } .drift i:nth-child(even) .bob { animation-duration: 5.2s; animation-delay: -2s }
 .about__in { padding-top: var(--rise) }
@@ -378,18 +379,28 @@ button { font: inherit; color: inherit }
 .form .btn { width: 100% } #note:not(:empty) { margin-top: 14px; font-weight: 560 }
 .form__x { position: absolute; right: 18px; top: 22px; z-index: 1; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: #fff; cursor: pointer }
 
-/* Privacy policy */
+/* Policies: tabs under the menu, the marker slides like a piece of tape */
+.tabs { position: sticky; top: var(--head); z-index: 40; background: var(--deep); color: #fff }
+.tabs__row { position: relative; display: flex; gap: 4px }
+.tabs a { position: relative; z-index: 1; padding: 13px 24px; font-weight: 600; text-decoration: none; white-space: nowrap; color: #fff; transition: color .25s } .tabs a:not(.on):hover { text-decoration: underline; text-underline-offset: 5px } .tabs a.on { color: #10282b }
+.tabs a:focus-visible { outline-color: #fff; outline-offset: -4px }
+.tabs__mark { position: absolute; left: 0; top: 7px; bottom: 7px; width: 0; background: var(--pop); transform-origin: 50% 50%; transition: transform .5s cubic-bezier(.35, 1.25, .5, 1), width .5s cubic-bezier(.35, 1.25, .5, 1) }
 .policy__top { position: relative; overflow: hidden; overflow: clip; padding: clamp(48px, 7vw, 100px) 0 calc(var(--rise) + clamp(40px, 5vw, 72px)); background: #0a7f5b; color: #fff } .policy__top .wrap { position: relative }
 .policy__head { display: grid; gap: 30px 60px; align-items: center } .safe { width: clamp(150px, 26vw, 330px); height: auto; overflow: visible } .safe__tape { fill: var(--pop) } .safe__lock { filter: drop-shadow(0 5px 0 rgb(16 40 43 / .18)) }
 .policy__top h1 { font-size: clamp(2.6rem, 6vw, 5.2rem) } .policy__top .lead { margin-top: 20px; color: #fff } .policy__date { margin-top: 22px; font-weight: 600 }
-/* Going to the privacy page and back: the new page sweeps in */
+/* Going to the policies page and back: the new page sweeps in */
 .top { view-transition-name: top }
 ::view-transition-old(root) { animation: none } ::view-transition-new(root) { mix-blend-mode: normal; animation: sweep .8s cubic-bezier(.6, 0, .15, 1) } @keyframes sweep { from { clip-path: polygon(-40% 0, -40% 0, -60% 100%, -60% 100%) } to { clip-path: polygon(-40% 0, 130% 0, 110% 100%, -60% 100%) } }
 .policy { position: relative; margin-top: calc(var(--rise) * -1); padding: calc(var(--rise) + clamp(28px, 4vw, 56px)) 0 calc(var(--rise) + clamp(56px, 7vw, 100px)); background: #dff5ea; clip-path: polygon(0 var(--rise), 100% 0, 100% 100%, 0 100%) }
+.policy__in { display: grid; gap: 44px clamp(32px, 6vw, 96px); align-items: start } .policy article > :first-child { margin-top: 0 }
+.policy p a { font-weight: 600; color: var(--deep) }
+.ask { padding: 28px clamp(22px, 2.6vw, 34px) 30px; border-radius: 20px; background: #fff } .policy .ask h2 { margin: 0 0 6px } .ask #person { margin-top: 18px } .ask #person b { display: block }
+.sign { stroke-dasharray: 1 } .turn, .coin, .done { transform-box: fill-box; transform-origin: 50% 50% }
 .policy h2 { margin: 34px 0 10px; font-size: clamp(1.45rem, 2.2vw, 1.8rem); color: var(--deep) } .policy p { max-width: 42em } .policy .contact a { width: max-content; max-width: 100%; font-weight: 600; color: var(--deep) }
 
 @media (max-width: 389px) { .top__logo svg { width: 146px !important } .btn { padding-inline: 20px } .trust { gap: 10px } .trust > span:last-child { white-space: nowrap } .trust__faces i { width: 38px; height: 38px } }
 @media (max-width: 899px) {
+  .tabs__row { gap: 0 } .tabs a { flex: 1; padding: 13px 2px; text-align: center } .tabs__long { display: none }
   .demo { margin-top: 74px } .shelf { --fall: -86px }
   .drift i { width: 62px } .drift i:nth-child(1) { left: 6% !important; top: 1% } .drift i:nth-child(5) { right: 6% !important; top: 0 } .drift i:nth-child(3) { left: 7% !important; top: auto; bottom: 1% } .drift i:nth-child(7) { right: 7% !important; top: auto; bottom: 2% } .drift i:nth-child(even) { display: none }
   .climb { right: -34%; height: 82%; top: 0 }
@@ -410,7 +421,7 @@ button { font: inherit; color: inherit }
   .ramp { margin-inline: calc(var(--gut) * -1) }
 }
 @media (min-width: 900px) {
-  .hero__grid { grid-template-columns: 1.04fr .96fr } .panel__grid { grid-template-columns: 1.08fr .92fr } .team__grid { grid-template-columns: 1.1fr .9fr } .work__grid { grid-template-columns: .82fr 1.18fr } .policy__head { grid-template-columns: 1.4fr auto }
+  .hero__grid { grid-template-columns: 1.04fr .96fr } .panel__grid { grid-template-columns: 1.08fr .92fr } .team__grid { grid-template-columns: 1.1fr .9fr } .work__grid { grid-template-columns: .82fr 1.18fr } .policy__head { grid-template-columns: 1.4fr auto } .policy__in { grid-template-columns: minmax(0, 1fr) minmax(270px, 340px) } .ask { position: sticky; top: calc(var(--head) + 78px) }
   .demo, .list { justify-self: end }
   .ramp { --climb: clamp(150px, 19vw, 250px); margin-top: calc(var(--climb) * -.2) }
   .ramp__tiles { display: grid; grid-template-columns: repeat(3, 1fr); min-height: calc(var(--climb) + 300px); clip-path: polygon(0 var(--climb), 100% var(--right, 0px), 100% 100%, 0 100%) }
@@ -475,6 +486,7 @@ button { font: inherit; color: inherit }
       <a href="#our-work">Our work</a>
       <a href="#services">Services</a>
       <a href="#about-us">About us</a>
+      <a href="#policies">Policies</a>
       <a class="btn btn--deep" href="#enquiry" data-open>Contact us</a>
     </nav>
     <button class="wheel" id="pause" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="wheel__on" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="wheel__off" d="M8 5l11 7-11 7z"/></svg></button>
@@ -652,32 +664,93 @@ button { font: inherit; color: inherit }
 </section>
 </main>
 
-<!-- ============ PRIVACY POLICY PAGE ============ -->
-<main id="privacy-policy" hidden>
+<!-- ============ POLICIES PAGE: change the text of each policy here ============ -->
+<main id="policies" hidden>
+  <nav class="tabs tint" aria-label="Policies">
+    <div class="wrap tabs__row">
+      <i class="tabs__mark" aria-hidden="true"></i>
+      <a href="#privacy-policy">Privacy<span class="tabs__long"> policy</span></a>
+      <a href="#terms">Terms<span class="tabs__long"> of service</span></a>
+      <a href="#refund-policy">Refunds<span class="tabs__long"> and cancellation</span></a>
+      <a href="#delivery-policy">Delivery<span class="tabs__long"> of services</span></a>
+    </div>
+  </nav>
   <section class="policy__top flow" data-fill="bold">
     <svg class="climb" viewBox="502 5 230 240" aria-hidden="true"><use href="#lx-m"/></svg>
     <div class="wrap policy__head">
       <div>
-        <h1>Privacy policy</h1>
-        <p class="lead">This page explains what information ecomXpert collects from you, why we need it and how we protect it.</p>
+        <h1 id="policyName">Privacy policy</h1>
+        <p class="lead" id="policyLead">This page explains what information ecomXpert collects from you, why we need it and how we protect it.</p>
         <p class="policy__date">Last updated: December 2026</p>
       </div>
-      <svg class="safe" viewBox="0 0 280 230" aria-hidden="true"><path d="M30 62h220v156H30z" fill="#edc48f"/><path d="M30 62l22-34h176l22 34z" fill="#f7dab2"/><path class="safe__tape tone" d="M118 28h44l6 34v156h-56V62z"/><g class="safe__lock"><path class="shackle" d="M114 132v-24a26 26 0 0152 0v24" fill="none" stroke="#10282b" stroke-width="13" stroke-linecap="round"/><rect x="94" y="126" width="92" height="72" rx="15" fill="#fff"/><path d="M140 146a10 10 0 00-6 18v13h12v-13a10 10 0 00-6-18z" fill="#10282b"/></g></svg>
+      <div data-art="privacy-policy"><svg class="safe" viewBox="0 0 280 230" aria-hidden="true"><path d="M30 62h220v156H30z" fill="#edc48f"/><path d="M30 62l22-34h176l22 34z" fill="#f7dab2"/><path class="safe__tape tone" d="M118 28h44l6 34v156h-56V62z"/><g class="safe__lock"><path class="shackle" d="M114 132v-24a26 26 0 0152 0v24" fill="none" stroke="#10282b" stroke-width="13" stroke-linecap="round"/><rect x="94" y="126" width="92" height="72" rx="15" fill="#fff"/><path d="M140 146a10 10 0 00-6 18v13h12v-13a10 10 0 00-6-18z" fill="#10282b"/></g></svg></div>
+      <div data-art="terms" hidden><svg class="safe" viewBox="0 0 280 230" aria-hidden="true"><path d="M70 10h112l38 38v164q0 8-8 8H70q-8 0-8-8V18q0-8 8-8z" fill="#fff"/><path d="M182 10l38 38h-30q-8 0-8-8z" fill="#c9d8d8"/><path class="safe__tape tone" d="M82 42h70v14H82z"/><g fill="#d5e1e0"><rect x="82" y="74" width="118" height="8" rx="4"/><rect x="82" y="94" width="102" height="8" rx="4"/><rect x="82" y="114" width="118" height="8" rx="4"/><rect x="82" y="134" width="78" height="8" rx="4"/></g><path d="M82 196h118" stroke="#9fb6b4" stroke-width="3"/><path class="sign" pathLength="1" d="M88 186c6-30 24-34 20-10-2 14 8 12 14 0s14-12 14 0 10 10 18-4 14-6 16 2 8 4 12-2" fill="none" stroke="#10282b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="pen"><path d="M184 172l8 3 58-74-14-11-54 74z" fill="#edc48f"/><path d="M236 90l14 11 12-15q3-5-1-9l-6-5q-4-3-8 1z" fill="#10282b"/><path d="M182 164l10 11-13 5z" fill="#10282b"/></g></svg></div>
+      <div data-art="refund-policy" hidden><svg class="safe" viewBox="0 0 280 230" aria-hidden="true"><g class="turn"><path d="M61 86a86 86 0 11-4 52" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M37 62l22 34 36-18" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g><g class="coin"><circle cx="140" cy="115" r="47" fill="#ffd23f"/><circle cx="140" cy="115" r="37.500" fill="none" stroke="#d99a00" stroke-width="4"/><path d="M124 96h32M124 109h32M124 96h9c20 0 20 26 0 26h-9l24 20" fill="none" stroke="#5c3a00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+      <div data-art="delivery-policy" hidden><svg class="safe" viewBox="0 0 280 230" aria-hidden="true"><rect x="42" y="30" width="196" height="186" rx="16" fill="#fff"/><path class="safe__tape tone" d="M58 30h164q16 0 16 16v28H42V46q0-16 16-16z"/><path d="M88 16v30M192 16v30" stroke="#10282b" stroke-width="11" stroke-linecap="round"/><g transform="translate(66 92)"><rect width="36" height="36" rx="8" fill="#e6efee"/><path class="done" d="M9 19l7 7 12-15" fill="none" stroke="#0a7f5b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(122 92)"><rect width="36" height="36" rx="8" fill="#e6efee"/><path class="done" d="M9 19l7 7 12-15" fill="none" stroke="#0a7f5b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(178 92)"><rect width="36" height="36" rx="8" fill="#e6efee"/><path class="done" d="M9 19l7 7 12-15" fill="none" stroke="#0a7f5b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(66 148)"><rect width="36" height="36" rx="8" fill="#e6efee"/><path class="done" d="M9 19l7 7 12-15" fill="none" stroke="#0a7f5b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(122 148)"><rect width="36" height="36" rx="8" fill="#e6efee"/><path class="done" d="M9 19l7 7 12-15" fill="none" stroke="#0a7f5b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(178 148)"><rect width="36" height="36" rx="8" fill="#e6efee"/><path class="done" d="M9 19l7 7 12-15" fill="none" stroke="#0a7f5b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
     </div>
   </section>
   <section class="policy flow" data-fill="wash">
     <div class="wrap policy__in tone">
-      <h2>Information we collect</h2>
-      <p>When you fill in our form, ask for a call or become a client, we may ask for your name, phone number, email address, business name and details of your Meesho, Flipkart or Amazon seller account. The form on this website opens WhatsApp with your details filled in; the website itself does not store them.</p>
-      <h2>How we use and protect it</h2>
-      <p>We use your information only to talk to you and to provide our services: managing your account, improving listings, running ads and supporting you as a seller. We never sell, rent or trade it.</p>
-      <h2>Your seller account stays confidential</h2>
-      <p>Catalogues, prices, sales reports and login details that you share with us are confidential. Only the team members who work on your account can see them.</p>
-      <h2>Payments and refunds</h2>
-      <p>Service fees, onboarding charges and package payments are non-refundable. Once your plan is active or work on your account has started, we do not give full or partial refunds.</p>
-      <h2>Questions about privacy</h2>
-      <p>Write to us or call us:</p>
-      <div class="contact" data-contact></div>
+      <div>
+      <!-- Privacy policy -->
+      <article data-doc="privacy-policy" data-name="Privacy policy" data-lead="This page explains what information ecomXpert collects from you, why we need it and how we protect it.">
+        <h2>Information we collect</h2>
+        <p>When you fill in our form, ask for a call or become a client, we may ask for your name, phone number, email address, business name and details of your Meesho, Flipkart or Amazon seller account. The form on this website opens WhatsApp with your details filled in; the website itself does not store them.</p>
+        <h2>How we use and protect it</h2>
+        <p>We use your information only to talk to you and to provide our services: managing your account, improving listings, running ads and supporting you as a seller. We never sell, rent or trade it.</p>
+        <h2>Your seller account stays confidential</h2>
+        <p>Catalogues, prices, sales reports and login details that you share with us are confidential. Only the team members who work on your account can see them.</p>
+      </article>
+      <!-- Terms of service -->
+      <article data-doc="terms" data-name="Terms of service" data-lead="These are the rules for using this website and for working with ecomXpert." hidden>
+        <h2>What we do</h2>
+        <p>We manage seller accounts on Amazon, Flipkart and Meesho, and we provide digital marketing, graphic design and websites. Your quotation, invoice or agreement says exactly which work is included in your plan.</p>
+        <h2>What we need from you</h2>
+        <p>Please give us correct business details, product information and the account access that the work needs, and answer approval requests in time. You remain responsible for your products, prices, stock, taxes and licences, and for following the rules of each marketplace.</p>
+        <h2>Fees</h2>
+        <p>You pay the fee agreed with you before work starts. Marketplace charges, advertising budgets, courier costs and taxes are separate, unless your quotation says they are included.</p>
+        <h2>Results</h2>
+        <p>Marketplaces make their own decisions about ranking, fees and accounts. We work to grow your sales, but we cannot promise a fixed number of orders, a rank or a profit. The results shown on this website are examples of past work and are not a guarantee.</p>
+        <h2>Designs, photos and brand names</h2>
+        <p>Photos, logos and brand names that you give us stay yours. Listings, images and designs that we make for you are yours to use once they are fully paid for.</p>
+        <h2>Stopping the work</h2>
+        <p>Either side can stop by writing to the other. The notice period is the one in your agreement. Fees that are already paid follow our <a href="#refund-policy">refund policy</a>.</p>
+        <h2>What we are not responsible for</h2>
+        <p>We are not responsible for losses caused by marketplace decisions, held payments, courier problems, or information that was wrong when we received it. Nothing here takes away a right that the law gives you.</p>
+        <h2>Law and courts</h2>
+        <p>Indian law applies to these terms. Disputes go to the courts in Indore, Madhya Pradesh.</p>
+      </article>
+      <!-- Refunds and cancellation -->
+      <article data-doc="refund-policy" data-name="Refunds and cancellation" data-lead="Please read this before you pay. It explains what happens to fees when a plan starts or stops." hidden>
+        <h2>Fees are non-refundable</h2>
+        <p>Service fees, onboarding charges and package payments are non-refundable. Once your plan is active or work on your account has started, we do not give full or partial refunds.</p>
+        <h2>How to cancel a plan</h2>
+        <p>Write to us on WhatsApp or by email. The notice period is the one in your agreement. We then stop new work, and fees that are already paid are not returned.</p>
+        <h2>If you paid twice or paid too much</h2>
+        <p>Send us the payment details. We will check them and return the extra amount to the payment method you used. Your bank or payment app decides how long it takes to arrive.</p>
+        <h2>Money paid to other companies</h2>
+        <p>Advertising budgets, marketplace charges and courier charges go to those companies, so their own refund rules apply.</p>
+        <h2>Returns from your buyers</h2>
+        <p>Returns and refunds for products that you sell on Amazon, Flipkart or Meesho follow the rules of that marketplace. This page covers only ecomXpert's own fees.</p>
+      </article>
+      <!-- Delivery of services -->
+      <article data-doc="delivery-policy" data-name="Delivery of services" data-lead="We deliver our services online. We do not ship goods from this website." hidden>
+        <h2>How you receive the work</h2>
+        <p>We work directly in your seller account. Designs, reports and updates come to you on WhatsApp or by email.</p>
+        <h2>When we start</h2>
+        <p>We start when your plan is confirmed and we have the account access and product details that we asked for.</p>
+        <h2>How long it takes</h2>
+        <p>We agree the dates with you before work starts, because they depend on the number of products and the marketplace. Approval by Amazon, Flipkart or Meesho can add time that we do not control.</p>
+        <h2>If something is late</h2>
+        <p>Message us. We will tell you what is pending and when to expect it.</p>
+      </article>
+      </div>
+      <aside class="ask">
+        <h2>Questions?</h2>
+        <p>Write to us or call us.</p>
+        <div class="contact" data-contact></div>
+        <p id="person" hidden></p>
+      </aside>
     </div>
   </section>
 </main>
@@ -696,7 +769,7 @@ button { font: inherit; color: inherit }
     </div>
     <div><h2>Company</h2><a href="#top">Home</a><a href="#about-us">About us</a><a href="#our-work">Our work</a><a href="#enquiry" data-open>Contact us</a></div>
     <div><h2>Services</h2><a href="#amazon">Amazon management</a><a href="#about-us">Digital marketing</a><a href="#flipkart">Flipkart management</a><a href="#meesho">Meesho management</a></div>
-    <div><h2>Policies</h2><a href="#privacy-policy">Privacy policy</a></div>
+    <div><h2>Policies</h2><a href="#privacy-policy">Privacy policy</a><a href="#terms">Terms of service</a><a href="#refund-policy">Refunds and cancellation</a><a href="#delivery-policy">Delivery of services</a></div>
     <div><h2>Contact us</h2><div class="contact" data-contact></div></div>
   </div>
   <p class="wrap foot__legal">Copyright © 2026 ecomXpert. Amazon, Flipkart and Meesho are trademarks of their owners.</p>
@@ -827,7 +900,7 @@ const start = (sec, n) => {
   const t = order[n], is = c => sec.classList.contains(c);
   return is('hero') && $(`[data-pick=${t}]`) || is('hero') && $('.hub') || is('stats') && sec.querySelectorAll('dd')[n]
     || is('services') && $(`.tile--${t}`) || is('about') && $('#roll') || is('panel') && $('.big', sec) || is('team') && $('.list')
-    || is('work') && nearest($$(`.job--${n ? t : 'green'}`), sec) || is('reviews') && $$('.story__ring')[n] || is('foot') && $('.foot__logo') || is('form__top') && $('.form__x') || $('h1, h2, .contact', sec) || sec;
+    || is('work') && nearest($$(`.job--${n ? t : 'green'}`), sec) || is('reviews') && $$('.story__ring')[n] || is('foot') && $('.foot__logo') || is('form__top') && $('.form__x') || is('policy__top') && $('.tabs .on') || $('h1, h2, .contact', sec) || sec;
 };
 
 /* The new colour spreads out from that point */
@@ -855,6 +928,20 @@ const dress = (sec, quick) => {
 
 /* With each new colour something in that part moves: products hop, charts draw themselves again, the lock clicks */
 const hop = (list, high = 18, gap = 130) => list.forEach((e, i) => e.animate([{ transform: 'none' }, { transform: `translateY(${-high}px) scale(1.07, 1.03)`, offset: .32 }, { transform: 'translateY(2px) scale(1.05, .95)', offset: .62 }, { transform: 'none' }], { duration: 1000, delay: 200 + i * gap, easing: 'cubic-bezier(.4, 0, .3, 1)' }));
+/* The small picture on each policy: the lock closes, the paper is signed, the coin turns, the days are ticked */
+const scenes = {
+  'privacy-policy': () => $('.shackle').animate([{ transform: 'none' }, { transform: 'translateY(-20px)', offset: .3 }, { transform: 'translateY(-20px)', offset: .62 }, { transform: 'translateY(3px)', offset: .8 }, { transform: 'none' }], { duration: 1500, easing: 'ease-in-out' }),
+  terms: () => {
+    $('.sign').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1500, delay: 250, fill: 'backwards', easing: 'linear' });
+    $('.pen').animate([[-94, 18], [-74, -8], [-62, 12], [-46, 2], [-28, 10], [-10, 2], [0, 0]].map(([x, y]) => ({ transform: `translate(${x}px, ${y}px)` })), { duration: 1500, delay: 250, fill: 'backwards', easing: 'linear' });
+  },
+  'refund-policy': () => {
+    $('.turn').animate([{ transform: 'none' }, { transform: 'rotate(-360deg)' }], { duration: 1500, delay: 150, easing: 'cubic-bezier(.5, 0, .2, 1)' });
+    $('.coin').animate([{ transform: 'none' }, { transform: 'scaleX(-1)' }, { transform: 'none' }], { duration: 1100, delay: 350, easing: 'ease-in-out' });
+  },
+  'delivery-policy': () => $$('.done').forEach((e, i) => e.animate([{ transform: 'scale(0) rotate(-40deg)' }, { transform: 'none' }], { duration: 480, delay: 250 + i * 190, fill: 'backwards', easing: 'cubic-bezier(.3, 1.9, .5, 1)' }))
+};
+const scene = () => { const d = $('[data-doc]:not([hidden])'); if (!still && d) scenes[d.dataset.doc]?.(); };
 const react = (sec, n) => {
   const t = order[n], is = c => sec.classList.contains(c);
   if (is('hero')) hop($$('.word', sec), 9, 55);
@@ -864,7 +951,7 @@ const react = (sec, n) => {
   if (is('reviews')) hop([$$('.play .story__ring')[n]].filter(Boolean), 16);
   if (is('team')) hop($$('.list li'), 5);
   if (is('foot')) $('.logo__draw', sec).animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1300, delay: 250, fill: 'backwards', easing: 'cubic-bezier(.5, 0, .2, 1)' });
-  if (is('policy__top')) $('.shackle').animate([{ transform: 'none' }, { transform: 'translateY(-20px)', offset: .3 }, { transform: 'translateY(-20px)', offset: .62 }, { transform: 'translateY(3px)', offset: .8 }, { transform: 'none' }], { duration: 1500, easing: 'ease-in-out' });
+  if (is('policy__top')) scene();
   if (is('work')) for (const card of $$(`.job--${n ? t : 'green'}, .job--${n ? t : 'mint'}`)) {
     for (const p of $$('.ln', card)) p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1300, delay: 250, fill: 'backwards', easing: 'cubic-bezier(.5, 0, .2, 1)' });
     $$('.fl', card).forEach((p, i) => p.animate([{ transform: 'scaleY(0)' }, { transform: 'none' }], { duration: 700, delay: 250 + i * 90, fill: 'backwards', easing: 'cubic-bezier(.3, 1.3, .5, 1)' }));
@@ -894,7 +981,7 @@ const wave = () => {
 let beat = 0;
 setInterval(() => {
   if (paused || document.hidden || Date.now() < holdUntil) return;
-  if (++beat % 2 && here?.closest('#privacy-policy')) return;   // slower where people read
+  if (++beat % 2 && here?.closest('#policies')) return;   // slower where people read
   step++; wave();
 }, 4000);
 /* Tap a marketplace: the whole website takes its colour and keeps it for a while. Tap again: back to green. */
@@ -1013,11 +1100,16 @@ lead.onsubmit = e => {
   $('#note').textContent = 'WhatsApp is opening. Press send there to reach us.';
 };
 
-/* ---------- Home page and privacy page live in this one file ---------- */
-const home = $('#home'), policy = $('#privacy-policy'), title = document.title;
+/* ---------- Home page and policies page live in this one file ---------- */
+const home = $('#home'), policy = $('#policies'), title = document.title;
+const docs = $$('[data-doc]'), tabs = $$('.tabs a'), docFor = hash => hash === '#policies' ? docs[0] : docs.find(d => '#' + d.dataset.doc === hash);
+if (SITE.contactPerson) { $('#person').hidden = false; $('#person').append(el('b', SITE.contactPerson), 'Privacy questions and complaints'); }
+/* The marker sits under the open tab */
+const place = () => { const a = $('.tabs .on'), m = $('.tabs__mark'); if (a?.offsetWidth) { m.style.width = a.offsetWidth + 'px'; m.style.transform = `translateX(${a.offsetLeft}px) skewX(-12deg)`; } };
+new ResizeObserver(place).observe($('.tabs__row'));
 const sections = $$('main .flow:not(.tapes), .foot'), navLinks = $$('#menu a:not(.btn)');
 const arrows = new Map(sections.map(s => [s, $('.climb', s)]));
-const navFor = s => s.closest('#privacy-policy') ? null : s.id === 'our-work' || s.matches('.team, .reviews') ? '#our-work' : s.id === 'services' || s.dataset.brand ? '#services' : s.id === 'about-us' ? '#about-us' : s.classList.contains('foot') ? null : '#top';
+const navFor = s => s.closest('#policies') || !policy.hidden ? '#policies' : s.id === 'our-work' || s.matches('.team, .reviews') ? '#our-work' : s.id === 'services' || s.dataset.brand ? '#services' : s.id === 'about-us' ? '#about-us' : s.classList.contains('foot') ? null : '#top';
 const line = $('.top__line'), chat = $('#wa'), drift = $$('.drift i').map(e => [e, +e.style.getPropertyValue('--k')]);
 let queued = false;
 const look = () => {
@@ -1044,13 +1136,24 @@ const queue = () => { if (!queued) { queued = true; requestAnimationFrame(look);
 if (!still) addEventListener('scroll', () => { if (!calm) pace(4); clearTimeout(calm); calm = setTimeout(() => { calm = 0; pace(1); }, 160); }, { passive: true });
 addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
 const route = () => {
-  const p = location.hash === '#privacy-policy', was = !policy.hidden;
-  home.hidden = p; policy.hidden = !p; document.title = p ? 'Privacy policy | ecomXpert' : title;
-  if (p) scrollTo({ top: 0, behavior: 'instant' });
-  else if (was) (document.getElementById(location.hash.slice(1)) || document.body).scrollIntoView({ behavior: 'instant' });
+  const doc = docFor(location.hash), was = !policy.hidden, old = docs.find(d => !d.hidden);
+  home.hidden = !!doc; policy.hidden = !doc; document.title = doc ? `${doc.dataset.name} | ecomXpert` : title;
+  if (doc) {
+    const id = doc.dataset.doc, name = $('#policyName .wipe');
+    for (const d of docs) d.hidden = d !== doc;
+    for (const a of $$('[data-art]')) a.hidden = a.dataset.art !== id;
+    for (const a of tabs) { const on = a.hash === '#' + id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+    name.textContent = doc.dataset.name; $('#policyLead').textContent = doc.dataset.lead;
+    place(); scrollTo({ top: 0, behavior: 'instant' });
+    if (was && old !== doc && !still) {   // another tab: a new colour spreads from it and the page opens again
+      const shut = 'polygon(-30% -12%, -30% -12%, -50% 112%, -50% 112%)', wide = 'polygon(-30% -12%, 140% -12%, 120% 112%, -50% 112%)';
+      for (const e of [name, $('#policyLead'), doc]) e.animate([{ clipPath: shut }, { clipPath: wide }], { duration: 850, easing: 'cubic-bezier(.5, 0, .15, 1)' });
+      if (!paused) { step++; beat = 0; holdUntil = Date.now() + 4000; wave(); } else scene();
+    } else if (!was) scene();
+  } else if (was) (document.getElementById(location.hash.slice(1)) || document.body).scrollIntoView({ behavior: 'instant' });
   look();
 };
-addEventListener('hashchange', () => { if (!still && document.startViewTransition && policy.hidden === (location.hash === '#privacy-policy')) document.startViewTransition(route); else route(); }); route();
+addEventListener('hashchange', () => { if (!still && document.startViewTransition && policy.hidden === !!docFor(location.hash)) document.startViewTransition(route); else route(); }); route();
 </script>
 </body>
 </html>
